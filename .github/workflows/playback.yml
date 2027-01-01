@@ -1,0 +1,12 @@
+name: Playback History
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sleep 3
+          curl -fsSL 'http://radcap.ru/playback-history/4/depressiveblack-ph.php' | grep -oP '<tr><td>\d{2}:\d{2}:\d{2}</td><td>[^<]+' | sed 's/<tr><td>//;s|</td><td>| - |'
